@@ -7,14 +7,22 @@
 run_app(
   ...,
   extensions = new_dag_extension(),
-  plugins = blockr_app_plugins,
+  plugins = custom_plugins(blockr.session::manage_project()),
+  loader = blockr.session::rack_loader(),
   id = rand_names()
 )
 }
 \arguments{
 \item{..., extensions}{Forwarded to \code{\link[blockr.dock:dock]{blockr.dock::new_dock_board()}}}
 
-\item{plugins}{Board plugins}
+\item{plugins}{Forwarded to \code{\link[blockr.core:serve]{blockr.core::serve()}}. The default swaps
+\code{\link[blockr.session:manage_project]{blockr.session::manage_project()}} in for the core \code{preserve_board}
+plugin. Pass \code{blockr_app_plugins} for the core file upload and download.}
+
+\item{loader}{Forwarded to \code{\link[blockr.core:serve]{blockr.core::serve()}}. The default,
+\code{\link[blockr.session:rack_loader]{blockr.session::rack_loader()}}, opens the saved workflow named in the
+URL, which is how \code{manage_project()} switches workflows. Without one in
+the URL, the app starts with the board built from \code{...}.}
 
 \item{id}{Board namespace ID}
 }
